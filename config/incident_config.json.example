@@ -1,0 +1,41 @@
+{
+  "failed_auth_threshold": 3,
+  "time_window_minutes": 15,
+  "liveness_failure_threshold": 2,
+  "suspicious_activity_threshold": 5,
+  "email_alerts": {
+    "enabled": false,
+    "smtp_server": "smtp.gmail.com",
+    "smtp_port": 587,
+    "sender_email": "your-email@gmail.com",
+    "sender_password": "your-app-password-here",
+    "recipient_emails": ["admin@yourcompany.com"]
+  },
+  "auto_lockout": {
+    "enabled": true,
+    "duration_minutes": 30,
+    "threshold": 5
+  },
+  "notification_channels": ["log", "email"],
+  "retention_days": 90,
+  "real_time_monitoring": true,
+  "pattern_analysis": true,
+  "auto_response": {
+    "enabled": true,
+    "account_lockout": true,
+    "ip_blocking": false,
+    "rate_limiting": true
+  },
+  "severity_mapping": {
+    "FAILED_AUTHENTICATION": "LOW",
+    "MULTIPLE_FAILED_ATTEMPTS": "HIGH",
+    "SUSPICIOUS_LIVENESS": "MEDIUM",
+    "UNKNOWN_FACE_DETECTED": "MEDIUM",
+    "SYSTEM_ERROR": "MEDIUM",
+    "UNAUTHORIZED_ACCESS": "HIGH",
+    "BRUTE_FORCE_ATTEMPT": "CRITICAL",
+    "SUSPICIOUS_ACTIVITY": "MEDIUM",
+    "ACCOUNT_LOCKOUT": "HIGH",
+    "DATA_BREACH_ATTEMPT": "CRITICAL"
+  }
+}

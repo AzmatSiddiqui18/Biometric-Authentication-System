@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Authentication System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4a90e2;
+            --secondary-color: #2c3e50;
+            --success-color: #2ecc71;
+            --danger-color: #e74c3c;
+            --warning-color: #f1c40f;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .navbar {
+            background-color: var(--primary-color);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            color: white !important;
+            font-weight: bold;
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: white !important;
+        }
+
+        .nav-link.active {
+            color: white !important;
+            font-weight: bold;
+        }
+
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-header {
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 15px 15px 0 0 !important;
+            padding: 15px 20px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #357abd;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background-color: var(--danger-color);
+            border: none;
+        }
+
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+            background-color: #000;
+        }
+
+        #video {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .photo-preview {
+            position: relative;
+            display: inline-block;
+            margin: 10px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .photo-preview img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .delete-photo {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background-color: rgba(231, 76, 60, 0.9);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .photo-preview:hover .delete-photo {
+            opacity: 1;
+        }
+
+        .spinner-border {
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+
+        .alert {
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .status-message {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .status-message.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status-message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-user-shield me-2"></i>
+                Face Authentication System
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" data-section="enroll-section">
+                            <i class="fas fa-user-plus me-1"></i> Enroll User
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-section="authenticate-section">
+                            <i class="fas fa-fingerprint me-1"></i> Authenticate
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-section="delete-section">
+                            <i class="fas fa-user-minus me-1"></i> Delete User
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-section="settings-section">
+                            <i class="fas fa-cog me-1"></i> Settings
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-section="admin-section">
+                            <i class="fas fa-shield-alt me-1"></i> Admin
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Enroll User Section -->
+        <div id="enroll-section" class="section active">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-user-plus me-2"></i>Enroll New User</h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="enrollForm">
+                                <div class="mb-3">
+                                    <label for="userId" class="form-label">User ID</label>
+                                    <input type="text" class="form-control" id="userId" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="userEmail" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="userEmail" placeholder="user@example.com" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Capture Photos</label>
+                                    <div class="video-container mb-3">
+                                        <video id="video" autoplay playsinline></video>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" id="captureBtn">
+                                        <i class="fas fa-camera me-2"></i>Capture Photo
+                                    </button>
+                                </div>
+                                <div id="photoPreview" class="mb-3"></div>
+                                <div id="enrollStatus" class="status-message"></div>
+                                <button type="submit" class="btn btn-primary" id="enrollBtn" disabled>
+                                    <i class="fas fa-save me-2"></i>Enroll User
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Instructions</h5>
+                        </div>
+                        <div class="card-body">
+                            <ol class="mb-0">
+                                <li>Enter a unique User ID</li>
+                                <li>Position your face in the camera view</li>
+                                <li>Capture at least 3 photos from different angles</li>
+                                <li>Ensure good lighting and clear visibility</li>
+                                <li>Click 'Enroll User' when done</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Authenticate Section -->
+        <div id="authenticate-section" class="section">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-fingerprint me-2"></i>Authenticate User</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="video-container mb-3">
+                                <video id="authVideo" autoplay playsinline></video>
+                            </div>
+                            <div class="mb-3">
+                                <label for="authUserId" class="form-label">User ID</label>
+                                <input type="text" class="form-control" id="authUserId" placeholder="Enter your User ID" required>
+                            </div>
+                            <button class="btn btn-primary" id="authenticateBtn">
+                                <i class="fas fa-check-circle me-2"></i>Authenticate
+                            </button>
+                            <div id="authStatus" class="status-message mt-3"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Authentication Status</h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="authResult"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Delete User Section -->
+        <div id="delete-section" class="section">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-user-minus me-2"></i>Delete User</h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="deleteForm">
+                                <div class="mb-3">
+                                    <label for="deleteUserId" class="form-label">User ID</label>
+                                    <input type="text" class="form-control" id="deleteUserId" required>
+                                </div>
+                                <button type="submit" class="btn btn-danger">
+                                    <i class="fas fa-trash me-2"></i>Delete User
+                                </button>
+                            </form>
+                            <div id="deleteStatus" class="status-message mt-3"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Settings Section -->
+        <div id="settings-section" class="section">
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-cog me-2"></i>System Settings</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="card-title">
+                                                <i class="fas fa-camera me-2"></i>Camera Settings
+                                            </h6>
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input" type="checkbox" id="lowQualityCameraToggle">
+                                                <label class="form-check-label" for="lowQualityCameraToggle">
+                                                    <strong>Low-Quality Camera Mode</strong>
+                                                </label>
+                                            </div>
+                                            <small class="text-muted">
+                                                Enable this if you're using a low-quality camera or experiencing frequent false rejections.
+                                            </small>
+                                            <div id="cameraModeStatus" class="status-message mt-2"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="card-title">
+                                                <i class="fas fa-info-circle me-2"></i>Mode Information
+                                            </h6>
+                                            <div id="modeInfo">
+                                                <p><strong>Normal Mode:</strong> Standard anti-spoofing thresholds for high-quality cameras.</p>
+                                                <p><strong>Low-Quality Mode:</strong> Performs only a basic liveness check.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-chart-bar me-2"></i>Current Status</h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="currentMode">
+                                <p><strong>Camera Mode:</strong> <span id="modeIndicator">Loading...</span></p>
+                                <p><strong>Confidence Threshold:</strong> <span id="thresholdIndicator">0.5</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard Section -->
+        <div id="admin-section" class="section">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0"><i class="fas fa-shield-alt me-2"></i>Security Incidents</h5>
+                            <div class="d-flex gap-2">
+                                <button id="resetDataBtn" class="btn btn-danger btn-sm">
+                                    <i class="fas fa-trash-alt me-1"></i> Reset Data
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-2">
+                                    <select id="filterStatus" class="form-select">
+                                        <option value="">All Statuses</option>
+                                        <option>OPEN</option>
+                                        <option>INVESTIGATING</option>
+                                        <option>RESOLVED</option>
+                                        <option>CLOSED</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-2">
+                                    <select id="filterSeverity" class="form-select">
+                                        <option value="">All Severities</option>
+                                        <option>LOW</option>
+                                        <option>MEDIUM</option>
+                                        <option>HIGH</option>
+                                        <option>CRITICAL</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <input id="filterType" class="form-control" placeholder="Type (e.g., FAILED_AUTHENTICATION)">
+                                </div>
+                                <div class="col-md-3">
+                                    <input id="filterUserId" class="form-control" placeholder="User ID">
+                                </div>
+                                <div class="col-md-2 d-grid">
+                                    <button id="applyFiltersBtn" class="btn btn-primary"><i class="fas fa-filter me-1"></i>Filter</button>
+                                </div>
+                            </div>
+
+                            <div id="incidentStats" class="mb-3 small text-muted"></div>
+
+                            <div class="table-responsive">
+                                <table class="table table-striped table-bordered align-middle">
+                                    <thead>
+                                        <tr>
+                                            <th>Time</th>
+                                            <th>ID</th>
+                                            <th>Type</th>
+                                            <th>Severity</th>
+                                            <th>Status</th>
+                                            <th>User</th>
+                                            <th>IP</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="incidentsTableBody"></tbody>
+                                </table>
+                            </div>
+
+                            <hr/>
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h6 class="mb-0"><i class="fas fa-user-lock me-2"></i>Account Lockouts</h6>
+                                <button id="refreshLocksBtn" class="btn btn-outline-primary btn-sm">
+                                    <i class="fas fa-rotate"></i> Refresh
+                                </button>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-sm align-middle">
+                                    <thead>
+                                        <tr>
+                                            <th>User</th>
+                                            <th>Failed Count</th>
+                                            <th>Locked Until</th>
+                                            <th>Status</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="locksTableBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetSection = e.target.closest('.nav-link').dataset.section;
+                
+                // Update active nav link
+                document.querySelectorAll('.nav-link').forEach(navLink => {
+                    navLink.classList.remove('active');
+                });
+                e.target.closest('.nav-link').classList.add('active');
+                
+                // Show target section
+                document.querySelectorAll('.section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                document.getElementById(targetSection).classList.add('active');
+            });
+        });
+
+        // Camera setup
+        let stream = null;
+        let capturedPhotos = [];
+
+        async function setupCamera(videoElement) {
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                videoElement.srcObject = stream;
+            } catch (err) {
+                console.error('Error accessing camera:', err);
+                showStatus('enrollStatus', 'Error accessing camera. Please ensure camera permissions are granted.', 'error');
+            }
+        }
+
+        // Initialize cameras
+        setupCamera(document.getElementById('video'));
+        setupCamera(document.getElementById('authVideo'));
+
+        // Capture photo
+        document.getElementById('captureBtn').addEventListener('click', () => {
+            const video = document.getElementById('video');
+            const canvas = document.createElement('canvas');
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            canvas.getContext('2d').drawImage(video, 0, 0);
+            
+            const photoData = canvas.toDataURL('image/jpeg');
+            capturedPhotos.push(photoData);
+            
+            // Create photo preview with delete button
+            const previewDiv = document.createElement('div');
+            previewDiv.className = 'photo-preview';
+            previewDiv.innerHTML = `
+                <img src="${photoData}" alt="Captured photo">
+                <button class="delete-photo" onclick="deletePhoto(${capturedPhotos.length - 1})">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            document.getElementById('photoPreview').appendChild(previewDiv);
+            
+            // Enable enroll button if we have enough photos
+            document.getElementById('enrollBtn').disabled = capturedPhotos.length < 3;
+        });
+
+        // Delete photo
+        function deletePhoto(index) {
+            capturedPhotos.splice(index, 1);
+            document.getElementById('photoPreview').innerHTML = '';
+            
+            // Recreate previews
+            capturedPhotos.forEach((photo, i) => {
+                const previewDiv = document.createElement('div');
+                previewDiv.className = 'photo-preview';
+                previewDiv.innerHTML = `
+                    <img src="${photo}" alt="Captured photo">
+                    <button class="delete-photo" onclick="deletePhoto(${i})">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                document.getElementById('photoPreview').appendChild(previewDiv);
+            });
+            
+            // Update enroll button state
+            document.getElementById('enrollBtn').disabled = capturedPhotos.length < 3;
+        }
+
+        // Enroll user
+        document.getElementById('enrollForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const userId = document.getElementById('userId').value;
+            
+            if (capturedPhotos.length < 3) {
+                showStatus('enrollStatus', 'Please capture at least 3 photos', 'error');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('user_id', userId);
+            formData.append('email', document.getElementById('userEmail').value);
+            
+            capturedPhotos.forEach((photo, index) => {
+                const blob = dataURLtoBlob(photo);
+                formData.append('images[]', blob, `photo_${index}.jpg`);
+            });
+
+            try {
+                showStatus('enrollStatus', 'Enrolling user...', 'success');
+                const response = await fetch('/enroll', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+
+                if (response.ok) {
+                    showStatus('enrollStatus', 'User enrolled successfully!', 'success');
+                    // Reset form
+                    document.getElementById('enrollForm').reset();
+                    document.getElementById('photoPreview').innerHTML = '';
+                    capturedPhotos = [];
+                    document.getElementById('enrollBtn').disabled = true;
+                } else {
+                    showStatus('enrollStatus', result.error || 'Enrollment failed', 'error');
+                }
+            } catch (err) {
+                showStatus('enrollStatus', 'Error during enrollment', 'error');
+            }
+        });
+
+        // Authenticate user
+        document.getElementById('authenticateBtn').addEventListener('click', async () => {
+            const video = document.getElementById('authVideo');
+            const authUserId = document.getElementById('authUserId').value;
+            if (!authUserId) {
+                showStatus('authStatus', 'Please enter your User ID', 'error');
+                return;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            canvas.getContext('2d').drawImage(video, 0, 0);
+            
+            const formData = new FormData();
+            formData.append('image', dataURLtoBlob(canvas.toDataURL('image/jpeg')));
+            formData.append('user_id', authUserId);
+
+            try {
+                showStatus('authStatus', 'Authenticating...', 'success');
+                const response = await fetch('/authenticate', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+
+                if (response.ok) {
+                    showStatus('authStatus', `Authentication successful! Welcome ${result.user_id}`, 'success');
+                    document.getElementById('authResult').innerHTML = `
+                        <div class="alert alert-success">
+                            <h5>Authentication Successful</h5>
+                            <p>User ID: ${result.user_id}</p>
+                            <p>Confidence: ${(result.confidence * 100).toFixed(2)}%</p>
+                        </div>
+                    `;
+                } else {
+                    showStatus('authStatus', result.error || 'Authentication failed', 'error');
+                    document.getElementById('authResult').innerHTML = `
+                        <div class="alert alert-danger">
+                            <h5>Authentication Failed</h5>
+                            <p>${result.error || 'No matching user found'}</p>
+                        </div>
+                    `;
+                }
+            } catch (err) {
+                showStatus('authStatus', 'Error during authentication', 'error');
+            }
+        });
+
+        // Delete user
+        document.getElementById('deleteForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const userId = document.getElementById('deleteUserId').value;
+            
+            try {
+                showStatus('deleteStatus', 'Deleting user...', 'success');
+                const response = await fetch('/delete_user', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ user_id: userId })
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    showStatus('deleteStatus', 'User deleted successfully!', 'success');
+                    document.getElementById('deleteForm').reset();
+                } else {
+                    showStatus('deleteStatus', result.error || 'Failed to delete user', 'error');
+                }
+            } catch (err) {
+                showStatus('deleteStatus', 'Error during deletion', 'error');
+            }
+        });
+
+        // Utility functions
+        function showStatus(elementId, message, type) {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.className = `status-message ${type}`;
+            element.style.display = 'block';
+        }
+
+        function dataURLtoBlob(dataURL) {
+            const arr = dataURL.split(',');
+            const mime = arr[0].match(/:(.*?);/)[1];
+            const bstr = atob(arr[1]);
+            let n = bstr.length;
+            const u8arr = new Uint8Array(n);
+            while (n--) {
+                u8arr[n] = bstr.charCodeAt(n);
+            }
+            return new Blob([u8arr], { type: mime });
+        }
+
+        // Settings: camera mode
+        let lowQualityModeEnabled = false;
+
+        async function initializeCameraMode() {
+            try {
+                const response = await fetch('/get_camera_mode');
+                const result = await response.json();
+                if (response.ok) {
+                    lowQualityModeEnabled = result.enabled;
+                    updateModeIndicator(result.enabled);
+                    const toggle = document.getElementById('lowQualityCameraToggle');
+                    if (toggle) toggle.checked = result.enabled;
+                }
+            } catch {}
+        }
+
+        document.getElementById('lowQualityCameraToggle')?.addEventListener('change', async (e) => {
+            const enabled = e.target.checked;
+            try {
+                showStatus('cameraModeStatus', 'Updating camera mode...', 'success');
+                const response = await fetch('/toggle_low_quality_mode', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ enabled })
+                });
+                const result = await response.json();
+                if (response.ok) {
+                    lowQualityModeEnabled = enabled;
+                    updateModeIndicator(enabled);
+                    showStatus('cameraModeStatus', result.message, 'success');
+                } else {
+                    showStatus('cameraModeStatus', result.error || 'Failed to update camera mode', 'error');
+                    e.target.checked = !enabled;
+                }
+            } catch {
+                showStatus('cameraModeStatus', 'Error updating camera mode', 'error');
+                e.target.checked = !enabled;
+            }
+        });
+
+        function updateModeIndicator(enabled) {
+            const modeIndicator = document.getElementById('modeIndicator');
+            const thresholdIndicator = document.getElementById('thresholdIndicator');
+            if (!modeIndicator || !thresholdIndicator) return;
+            if (enabled) {
+                modeIndicator.textContent = 'Low-Quality Mode';
+                modeIndicator.className = 'text-warning fw-bold';
+                thresholdIndicator.textContent = '0.5 (Relaxed)';
+                thresholdIndicator.className = 'text-warning fw-bold';
+            } else {
+                modeIndicator.textContent = 'Normal Mode';
+                modeIndicator.className = 'text-success fw-bold';
+                thresholdIndicator.textContent = '0.5 (Standard)';
+                thresholdIndicator.className = 'text-success fw-bold';
+            }
+        }
+
+        // Admin dashboard
+        async function loadIncidents() {
+            await loadIncidentStats();
+            const params = new URLSearchParams();
+            const status = document.getElementById('filterStatus')?.value || '';
+            const sev = document.getElementById('filterSeverity')?.value || '';
+            const type = document.getElementById('filterType')?.value || '';
+            const userId = document.getElementById('filterUserId')?.value || '';
+            if (status) params.append('status', status);
+            if (sev) params.append('severity', sev);
+            if (type) params.append('type', type);
+            if (userId) params.append('user_id', userId);
+            const res = await fetch(`/admin/incidents?${params.toString()}`);
+            const data = await res.json();
+            const tbody = document.getElementById('incidentsTableBody');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+            if (Array.isArray(data.incidents)) {
+                data.incidents.forEach(inc => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td class="small">${escapeHtml(inc.timestamp)}</td>
+                        <td class="small">${escapeHtml(inc.incident_id)}</td>
+                        <td class="small">${escapeHtml(inc.type)}</td>
+                        <td class="small">${escapeHtml(inc.severity)}</td>
+                        <td class="small">${escapeHtml(inc.status)}</td>
+                        <td class="small">${escapeHtml(inc.user_id || '')}</td>
+                        <td class="small">${escapeHtml(inc.ip_address || '')}</td>
+                        <td>
+                            <div class="btn-group btn-group-sm">
+                                <button class="btn btn-outline-success" onclick="updateIncident('${inc.incident_id}','RESOLVED')">Resolve</button>
+                                <button class="btn btn-outline-secondary" onclick="updateIncident('${inc.incident_id}','INVESTIGATING')">Investigate</button>
+                                <button class="btn btn-outline-dark" onclick="updateIncident('${inc.incident_id}','CLOSED')">Close</button>
+                            </div>
+                        </td>`;
+                    tbody.appendChild(tr);
+                });
+            }
+        }
+
+        async function loadIncidentStats() {
+            const res = await fetch('/admin/incidents/stats');
+            const s = await res.json();
+            const el = document.getElementById('incidentStats');
+            if (el) el.textContent = `Total: ${s.total_incidents || 0}, Open: ${s.open_incidents || 0}, Critical: ${s.critical_incidents || 0}`;
+        }
+
+        async function updateIncident(id, status) {
+            await fetch(`/admin/incidents/${encodeURIComponent(id)}/status`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ status })
+            });
+            await loadIncidents();
+        }
+
+        document.getElementById('applyFiltersBtn')?.addEventListener('click', async () => {
+            await loadIncidents();
+        });
+
+        // Locks table
+        async function loadLocks() {
+            const res = await fetch('/admin/locks');
+            const data = await res.json();
+            const tbody = document.getElementById('locksTableBody');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+            const locks = Array.isArray(data.locks) ? data.locks : [];
+            locks.forEach(l => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="small">${escapeHtml(l.user_id)}</td>
+                    <td class="small">${l.failed_count ?? 0}</td>
+                    <td class="small">${escapeHtml(l.locked_until || '')}</td>
+                    <td class="small">${l.is_locked ? '<span class="badge bg-danger">Locked</span>' : '<span class="badge bg-success">Open</span>'}</td>
+                    <td class="text-end">
+                        <button class="btn btn-sm btn-outline-secondary" ${l.is_locked ? '' : 'disabled'} onclick="unlockUser('${l.user_id}')">
+                            <i class="fas fa-unlock"></i> Unlock
+                        </button>
+                    </td>`;
+                tbody.appendChild(tr);
+            });
+        }
+
+        async function unlockUser(userId) {
+            await fetch('/admin/locks/unlock', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ user_id: userId })
+            });
+            await loadLocks();
+        }
+
+        document.getElementById('refreshLocksBtn')?.addEventListener('click', async () => {
+            await loadLocks();
+        });
+
+        document.getElementById('resetDataBtn')?.addEventListener('click', async () => {
+            const ok = confirm('This will delete ALL users, incidents, uploads, temp files, and logs. Continue?');
+            if (!ok) return;
+            try {
+                const res = await fetch('/admin/maintenance/full_reset', { method: 'POST' });
+                const data = await res.json();
+                alert(data.message || 'System reset complete');
+                await loadIncidents();
+                await loadLocks();
+            } catch (e) {
+                alert('Reset failed');
+            }
+        });
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/\"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // Initialize settings/admin on load
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeCameraMode();
+            loadIncidents();
+            loadLocks();
+        });
+
+        // Cleanup on page unload
+        window.addEventListener('beforeunload', () => {
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+            }
+        });
+    </script>
+</body>
+</html> 

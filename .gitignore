@@ -1,0 +1,168 @@
+# Python bytecode and cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.env
+.env.*
+venv/
+.venv/
+env/
+
+# Build/dist artifacts
+build/
+dist/
+wheelhouse/
+*.egg-info/
+.eggs/
+*.egg
+
+# Testing and coverage
+.pytest_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+
+# Type checking caches
+.mypy_cache/
+.pyright/
+.pyre/
+.pytype/
+
+# IDE/editor and OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Icon\r\r
+
+# Logs and runtime data
+logs/
+!logs/.gitkeep
+temp/
+!temp/.gitkeep
+uploads/
+!uploads/.gitkeep
+
+# Flask instance folder
+instance/
+
+# SQLite and local databases
+*.sqlite
+*.sqlite3
+
+# Large ML/vision artifacts
+*.h5
+*.pb
+*.pt
+*.onnx
+*.tflite
+*.npz
+*.npy
+*.ckpt
+
+# Media dumps
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.jpg
+*.jpeg
+*.png
+*.bmp
+
+# Config: ignore real secrets, keep examples
+config/*.json
+!config/*.json.example
+
+# Pip logs
+pip-log.txt
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs and data (keep structure, ignore content)
+logs/*.log
+logs/incidents.json
+temp/*
+uploads/*
+
+# Configuration (keep structure, ignore sensitive data)
+config/*.json
+!config/incident_config.json.example
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Backup files
+*.bak
+*.backup
+*.old
+
+# Test coverage
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
