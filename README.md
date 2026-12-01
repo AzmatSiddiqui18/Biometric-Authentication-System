@@ -1,5 +1,11 @@
 <div align="center">
 
+<img src="./assets/biometric-authentication-system-banner.svg" alt="Biometric Authentication System project banner" width="100%"/>
+
+</div>
+
+<div align="center">
+
 # Biometric Authentication System
 
 **Flask face verification, anti-spoofing checks and incident monitoring.**
