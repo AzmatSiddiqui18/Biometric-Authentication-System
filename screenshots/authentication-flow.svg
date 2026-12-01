@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title description">
+  <title id="title">Biometric authentication pipeline</title>
+  <desc id="description">Enrollment images become ArcFace embeddings, then verification and anti-spoof checks produce a decision and optional incident notification.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#08111f"/>
+      <stop offset="1" stop-color="#17122d"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#42d6c4"/>
+      <stop offset="1" stop-color="#8d7cff"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#02040a" flood-opacity=".45"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#6f86aa"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="420" rx="28" fill="url(#background)"/>
+  <path d="M48 68h82" stroke="url(#accent)" stroke-width="5" stroke-linecap="round"/>
+  <text x="48" y="112" fill="#f1f5ff" font-family="Segoe UI,Arial,sans-serif" font-size="28" font-weight="700" letter-spacing="2">BIOMETRIC AUTHENTICATION</text>
+  <text x="48" y="145" fill="#98a5c2" font-family="Segoe UI,Arial,sans-serif" font-size="16">Enrollment, verification and incident handling remain in the application workflow</text>
+  <g filter="url(#shadow)" font-family="Segoe UI,Arial,sans-serif">
+    <rect x="48" y="205" width="235" height="132" rx="18" fill="#111e32" stroke="#304466"/>
+    <rect x="315" y="205" width="235" height="132" rx="18" fill="#111e32" stroke="#304466"/>
+    <rect x="582" y="205" width="270" height="132" rx="18" fill="#111e32" stroke="#304466"/>
+    <rect x="884" y="205" width="268" height="132" rx="18" fill="#111e32" stroke="#304466"/>
+  </g>
+  <g fill="#eaf0ff" font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">
+    <text x="165" y="255" font-size="17" font-weight="700">ENROLLMENT</text>
+    <text x="165" y="284" fill="#9cabc7" font-size="14">Face images</text>
+    <text x="165" y="307" fill="#9cabc7" font-size="14">from user</text>
+    <text x="432" y="255" font-size="17" font-weight="700">ARCFACE</text>
+    <text x="432" y="284" fill="#9cabc7" font-size="14">DeepFace embeddings</text>
+    <text x="432" y="307" fill="#9cabc7" font-size="14">and enrolled identity</text>
+    <text x="717" y="255" font-size="17" font-weight="700">VERIFY + ANTI-SPOOF</text>
+    <text x="717" y="284" fill="#9cabc7" font-size="14">Similarity threshold</text>
+    <text x="717" y="307" fill="#9cabc7" font-size="14">and image heuristics</text>
+    <text x="1018" y="255" font-size="17" font-weight="700">DECISION + AUDIT</text>
+    <text x="1018" y="284" fill="#9cabc7" font-size="14">Access result and</text>
+    <text x="1018" y="307" fill="#9cabc7" font-size="14">optional notifications</text>
+  </g>
+  <g stroke="#6f86aa" stroke-width="3" marker-end="url(#arrow)">
+    <path d="M283 271h24"/>
+    <path d="M550 271h24"/>
+    <path d="M852 271h24"/>
+  </g>
+  <text x="48" y="385" fill="#7586a8" font-family="Segoe UI,Arial,sans-serif" font-size="13">CONCEPTUAL SYSTEM FLOW · NOT A LIVE BIOMETRIC CAPTURE</text>
+</svg>

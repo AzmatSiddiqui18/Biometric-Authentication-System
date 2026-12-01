@@ -35,6 +35,10 @@ Browser -> Flask
              +--> SMTP notifications
 ~~~
 
+## Authentication pipeline
+
+![Biometric enrollment and verification pipeline](./screenshots/authentication-flow.svg)
+
 ## API
 
 | Method | Endpoint | Purpose |
